@@ -1,9 +1,12 @@
+import re
+
 from typing import List
 
 from langchain_core.documents import Document
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
+from config.settings import MAX_INPUT_LENGTH
 from rag.retriever import (
     semantic_search,
     search_competitor,
@@ -104,9 +107,21 @@ def search_competitors(
     - competitors using influencer marketing
     - companies with strong AI positioning
     """
+    # Input validation: normalize, length limit
+    if not isinstance(query, str):
+        raise ValueError("Query must be a string.")
+
+    normalized_query = re.sub(r"\s+", " ", query.strip())
+    if not normalized_query:
+        raise ValueError("Query cannot be empty or whitespace only.")
+
+    if len(normalized_query) > MAX_INPUT_LENGTH:
+        raise ValueError(
+            f"Query exceeds maximum length of {MAX_INPUT_LENGTH} characters."
+        )
 
     documents = semantic_search(
-        query=query,
+        query=normalized_query,
         top_k=top_k,
     )
 
