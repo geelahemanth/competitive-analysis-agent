@@ -23,3 +23,5 @@ TOP_K = int(os.getenv("TOP_K", "5"))
 MAX_AGENT_ITERATIONS = int(
     os.getenv("MAX_AGENT_ITERATIONS", "8")
 )
+
+MAX_INPUT_LENGTH = int(os.getenv("MAX_INPUT_LENGTH", "2000"))
